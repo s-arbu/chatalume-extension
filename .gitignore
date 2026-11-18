@@ -50,3 +50,6 @@ report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
 
 # Finder (MacOS) folder config
 .DS_Store
+
+# Local checkpoint source copies; publish notes and manifests only
+/docs/checkpoints/**/source/

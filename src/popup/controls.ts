@@ -75,7 +75,7 @@ export function renderSettings(settings: WallpaperSettings) {
     preview.alt = source.label;
     void presentWallpaper(source.url, settings.allowAnimations, !effects.enabled).then(url => {
       if (version !== previewVersion) return;
-      preview.src = url; preview.hidden = false;
+      preview.src = url; preview.hidden = !!settings.presetId;
     }).catch(() => {
       if (version !== previewVersion) return;
       const notice = document.getElementById('motionNotice') || uploadError;

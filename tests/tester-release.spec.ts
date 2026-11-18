@@ -64,6 +64,7 @@ test('Editor reuse follows provider links, validates hashes, and keeps advanced 
   await page.bringToFront();
   const popup = await openToolbar(extensionContext);
   expect(await popup.evaluate("document.querySelectorAll('input[type=range]').length")).toBe(0);
-  expect(await popup.evaluate("document.querySelector('#readingComfortInput').value")).toBe('soft');
+  expect(await popup.evaluate("document.querySelector('#readingComfortInput')")).toBeNull();
+  await expect(page.getByRole('combobox', { name: 'Reading comfort', exact: true })).toHaveValue('soft');
   await popup.close();
 });

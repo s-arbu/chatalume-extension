@@ -46,3 +46,58 @@ main,
 @media (prefers-reduced-motion: reduce) {
   #llm-wallpaper-overlay { transition: none !important; }
 }
+
+/* New composer shells use a layout container instead of the older thread IDs. */
+main [class~="@container/composer"] {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* Mark only the layout wrappers outside the real composer, including gradients. */
+[data-llm-wallpaper-composer-backdrop],
+[data-llm-wallpaper-composer-backdrop]::before,
+[data-llm-wallpaper-composer-backdrop]::after {
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+[data-llm-wallpaper-header-backdrop],
+[data-llm-wallpaper-header-backdrop]::before,
+[data-llm-wallpaper-header-backdrop]::after {
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Suppress pane/editor focus rings without changing the input card or buttons.
+   ChatGPT's editable text may be portalled outside main. */
+main:focus,
+main .thread-scroll-container:focus,
+.ProseMirror:focus,
+.ProseMirror-focused {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* The transcript footer paints a gradient and solid floor in pseudo-elements.
+   It is separate from the input card and has no pointer events. */
+main [class*="footer-"].pointer-events-none.absolute.inset-x-0.bottom-0,
+main [class*="footer-"].pointer-events-none.absolute.inset-x-0.bottom-0::before,
+main [class*="footer-"].pointer-events-none.absolute.inset-x-0.bottom-0::after {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Sent user messages join the feathered conversation surface only while comfort
+   is active. Removing the root attribute restores the provider's native bubble. */
+html[data-llm-wallpaper-comfort-provider="chatgpt"] :is([data-user-message-bubble], [data-message-author-role="user"], [data-turn="user"], [data-conversation-role="user"]) {
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--llm-wallpaper-text-color, inherit) !important;
+}
+html[data-llm-wallpaper-comfort-provider="chatgpt"] :is([data-user-message-bubble], [data-message-author-role="user"], [data-turn="user"], [data-conversation-role="user"]) button {
+  color: inherit !important;
+}

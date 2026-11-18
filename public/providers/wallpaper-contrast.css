@@ -1,0 +1,12 @@
+/* Only marked conversation glyphs over wallpaper; native cards/code keep their ink. */
+html[data-llm-wallpaper-tone="light"] { --llm-wallpaper-text-color: #18181b; }
+html[data-llm-wallpaper-tone="dark"] { --llm-wallpaper-text-color: #f4f4f5; }
+html[data-llm-wallpaper-tone] [data-llm-wallpaper-ink] {
+  color: var(--llm-wallpaper-text-color) !important;
+}
+html[data-llm-wallpaper-tone] [data-llm-wallpaper-native-code] {
+  color: var(--llm-wallpaper-native-code-ink) !important;
+}
+@media (forced-colors: active) {
+  html[data-llm-wallpaper-tone] :is([data-llm-wallpaper-ink], [data-llm-wallpaper-native-code]) { color: CanvasText !important; }
+}

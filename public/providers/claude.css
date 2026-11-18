@@ -35,3 +35,30 @@ html:not([data-llm-wallpaper-comfort]) .bg-surface-1,
 @media (prefers-reduced-motion: reduce) {
   #llm-wallpaper-overlay { transition: none !important; }
 }
+
+/* The header shell must not paint a full-width strip over the wallpaper.
+   Reading comfort measures just the title and Share button in readingComfort.ts. */
+.dframe-header,
+[data-testid="chat-header"],
+.dframe-header::before,
+.dframe-header::after,
+[data-testid="chat-header"]::before,
+[data-testid="chat-header"]::after {
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Structural composer/header shells only; native input and controls retain their surfaces. */
+[data-llm-wallpaper-composer-backdrop],
+[data-llm-wallpaper-composer-backdrop]::before,
+[data-llm-wallpaper-composer-backdrop]::after,
+[data-llm-wallpaper-header-backdrop],
+[data-llm-wallpaper-header-backdrop]::before,
+[data-llm-wallpaper-header-backdrop]::after {
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}

@@ -38,4 +38,24 @@ _Avoid_: Private cloud, synced settings
 
 ## 0.2 interaction defaults
 
-The toolbar and on-page menu provide quick wallpaper/reading-comfort controls and a link to the full editor. The editor is the only place for sliders, framing and reset. Provider-scoped links select that provider and reuse an open editor. Wallpaper visibility defaults to 1 (100%); explicit persisted values and provider overrides are retained. Conversation blur still starts with messages. Native controls receive no additional readability surfaces; welcome screens and composers remain outside conversation comfort. Preset IDs and paths remain stable; the original generated landscape images are embedded locally in their SVG containers.
+The toolbar provides site/global wallpaper pause and a link to the full editor. Reading comfort is available in the on-page quick settings and the full editor, with no duplicate control in the toolbar popup. The editor is the only place for sliders, framing and reset. Provider-scoped links select that provider and reuse an open editor. Wallpaper visibility defaults to 1 (100%); explicit persisted values and provider overrides are retained. Conversation blur still starts with messages. Native controls receive no additional readability surfaces; welcome screens and composers remain outside conversation comfort. Preset IDs and paths remain stable; the original generated landscape images are embedded locally in their SVG containers.
+
+
+Local iteration uses `bun run build`; create release ZIPs only when explicitly requested. Claude viewport detection can follow the composer to the largest layout pane excluding a visible sidebar when main contains both navigation and content. Claude and ChatGPT retain legacy message selectors alongside newer response/turn markup. Provider fixes must preserve Gemini's verified behavior.
+
+
+## Adaptive conversation contrast
+
+Wallpaper-aware ink remains active while wallpaper is enabled, independently of
+reading comfort. The behavior and limits are recorded in
+[the 2026-11-16 contrast update](docs/releases/2026-11-16-adaptive-conversation-contrast.md).
+The [2026-11-18 provider baseline](docs/checkpoints/provider-baseline-2026-11-18/README.md)
+is the current implementation reference after user-confirmed scroll performance
+resolution. The 2026-11-14 checkpoint remains an immutable recovery reference.
+Preserve the 250 ms shared scroll settling and avoid automatic ink attributes
+inside native editable documents when adjusting other providers.
+
+
+Long-session rendering must honor hidden/virtualized transcripts, bound text marks
+to the viewport, and suspend background work. Evidence and the reproducible source
+probe are in [the idle-session performance record](docs/releases/2026-11-16-idle-session-performance.md).

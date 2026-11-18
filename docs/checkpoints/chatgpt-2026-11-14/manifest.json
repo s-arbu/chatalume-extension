@@ -1,0 +1,112 @@
+{
+  "date": "2026-11-14",
+  "git_head": "86635ac9e52d18ffb0c0be7a9aef6d9593d0ce8b",
+  "note": "Working-tree source checkpoint; not a commit or release build. Existing changes are included as-is. Snapshots use .snapshot to avoid being compiled.",
+  "files": [
+    {
+      "path": "public/providers/chatgpt.css",
+      "snapshot": "source/public/providers/chatgpt.css.snapshot",
+      "sha256": "e7d3072e0987737f135d2795d517bc6179400e3abf55379c80b1a33ff68fe113"
+    },
+    {
+      "path": "public/providers/reading-comfort.css",
+      "snapshot": "source/public/providers/reading-comfort.css.snapshot",
+      "sha256": "de5c5935767886f007425fb57c9eddf9f84104c2514e8ca3c4a8e76e3e660273"
+    },
+    {
+      "path": "public/manifest.json",
+      "snapshot": "source/public/manifest.json.snapshot",
+      "sha256": "57967a7815e95a702fc953bbd0601ac2a68ed8704b057ee9397a0cb2dac7e903"
+    },
+    {
+      "path": "src/content/content.ts",
+      "snapshot": "source/src/content/content.ts.snapshot",
+      "sha256": "2538dd3290b5a416705122b4e9b5d2bf3b3fe0ad8e275e6e34263cf7665cbd0a"
+    },
+    {
+      "path": "src/content/chatTheme.ts",
+      "snapshot": "source/src/content/chatTheme.ts.snapshot",
+      "sha256": "c193c87ff7e106df6578835ce6b158e30e24e3e81b121daa09fb4ab44531a20b"
+    },
+    {
+      "path": "src/content/quickControls.ts",
+      "snapshot": "source/src/content/quickControls.ts.snapshot",
+      "sha256": "114f65d57340fd2c4d909906f52d8fc20cb896c838b3fac797b34282ef403a19"
+    },
+    {
+      "path": "src/content/quickControls.css",
+      "snapshot": "source/src/content/quickControls.css.snapshot",
+      "sha256": "ce87ff1914e5d33e0bc0569955cb5e5a7d1aa09db831224129e8f5abe85ee993"
+    },
+    {
+      "path": "src/content/readingComfort.ts",
+      "snapshot": "source/src/content/readingComfort.ts.snapshot",
+      "sha256": "889e8e84f589eea114b66820f889c090d42c4251c6b104a839a836f7eb52fdad"
+    },
+    {
+      "path": "src/content/wallpaperViewport.ts",
+      "snapshot": "source/src/content/wallpaperViewport.ts.snapshot",
+      "sha256": "4fa250f09420da0adeb82d3b669b88fd94cc758c1fe89fecd4e63d2c2a07b12a"
+    },
+    {
+      "path": "src/content/providerSurfaces.ts",
+      "snapshot": "source/src/content/providerSurfaces.ts.snapshot",
+      "sha256": "7fef0ab1f847c4204cbc33f15537193d5b988cc0a83692aa34c591d27e692147"
+    },
+    {
+      "path": "src/providers/chatgpt/adapter.ts",
+      "snapshot": "source/src/providers/chatgpt/adapter.ts.snapshot",
+      "sha256": "78083bb09a0ed49bb2cddc376562adef0a7f17a25720ebf18982a444abb7d863"
+    },
+    {
+      "path": "src/providers/index.ts",
+      "snapshot": "source/src/providers/index.ts.snapshot",
+      "sha256": "90ee088ada5bb60942c28370785083f7992012fe81ab7b83c5c8ce39e542e2c9"
+    },
+    {
+      "path": "src/providers/types.ts",
+      "snapshot": "source/src/providers/types.ts.snapshot",
+      "sha256": "a83c37b9ad8636af497dcab51a24273c89d4f510c2f231c4c8b5edadd9ac0961"
+    },
+    {
+      "path": "src/utils/extensionContext.ts",
+      "snapshot": "source/src/utils/extensionContext.ts.snapshot",
+      "sha256": "71f61ce7b7e8329bbb9ce7d4fbaf21d9a56ddccd70cc0df18057166aa51c0f58"
+    },
+    {
+      "path": "src/utils/storage.ts",
+      "snapshot": "source/src/utils/storage.ts.snapshot",
+      "sha256": "85ea80e2e5db6e409918b9e7ab62d0afef03b240b7d24450f3d885dd79726b58"
+    },
+    {
+      "path": "src/utils/wallpaperSource.ts",
+      "snapshot": "source/src/utils/wallpaperSource.ts.snapshot",
+      "sha256": "a161132ffff14aae62e1464e3664297f413eea95dd38221fcacad57f2836d02a"
+    },
+    {
+      "path": "src/utils/wallpaperPresentation.ts",
+      "snapshot": "source/src/utils/wallpaperPresentation.ts.snapshot",
+      "sha256": "ecbedd6a61309fec5cab3b011b949897b189ad7da9bbc2bdd83a1eb307b2e965"
+    },
+    {
+      "path": "src/wallpapers/presets.ts",
+      "snapshot": "source/src/wallpapers/presets.ts.snapshot",
+      "sha256": "db0aecfd514160561088256211c9fc32c223fc824b430993ea683cdafa88c81b"
+    },
+    {
+      "path": "vite.config.ts",
+      "snapshot": "source/vite.config.ts.snapshot",
+      "sha256": "6e5c408b6d085ee2a32e36cacff8f91967e7b342f50fb3819a8f797cf6990955"
+    },
+    {
+      "path": "vite.content.config.ts",
+      "snapshot": "source/vite.content.config.ts.snapshot",
+      "sha256": "6581f9e5e1b6534348ec4199c56daa8a406450c1564512b0bec3601b8ba0601d"
+    },
+    {
+      "path": "package.json",
+      "snapshot": "source/package.json.snapshot",
+      "sha256": "4739fba86fef302a2988a53dd2d2ae99cf55dc87d6a764b2ff8d0b9d6ae0e124"
+    }
+  ]
+}

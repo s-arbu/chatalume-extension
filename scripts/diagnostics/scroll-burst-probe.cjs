@@ -1,0 +1,36 @@
+// Source-level scroll burst regression; does not build or load the user profile.
+// Run: node scripts/diagnostics/scroll-burst-probe.cjs [paused]
+// Optional BROWSER_EXECUTABLE selects another installed Chromium browser.
+const fs=require('fs');const {stripTypeScriptTypes}=require('node:module');const{chromium}=require('playwright');
+const root=require('path').resolve(__dirname,'../..');
+function moduleSource(file,names){const code=stripTypeScriptTypes(fs.readFileSync(root+'/'+file,'utf8'),{mode:'strip'}).replace(/^import .*;\s*$/gm,'').replace(/export /g,'');return `(function(){${code}\n${names.map(name=>`window.${name}=${name};`).join('\n')}})();`}
+(async()=>{const browser=await chromium.launch({headless:true,executablePath:process.env.BROWSER_EXECUTABLE || (process.platform === 'darwin' ? '/Applications/Brave Browser.app/Contents/MacOS/Brave Browser' : undefined)});try{
+ const page=await browser.newPage({viewport:{width:1280,height:800}});const scripts=[];
+ for(const [path,names] of [['src/content/conversationCandidates.ts',['createConversationCandidates','CONVERSATION_SCROLL_SETTLE_MS']],['src/utils/storage.ts',['getSettings','getEffectiveSettings','normalizeSettings']],['src/utils/extensionContext.ts',['getExtensionResourceUrl','hasExtensionContext','isInvalidatedContext']],['src/utils/wallpaperSource.ts',['resolveWallpaper']],['src/utils/wallpaperPresentation.ts',['clearWallpaperPresentation','motionPreference','needsStillFrame','presentWallpaper']],['src/utils/wallpaperContrast.ts',['analyzeWallpaper','clearWallpaperAnalysis']],['src/content/conversationVisibility.ts',['isConversationRendered']],['src/content/chatTheme.ts',['watchChatTheme']],['src/content/quickControls.ts',['createQuickControls']],['src/content/readingComfort.ts',['createReadingComfort']],['src/content/wallpaperContrast.ts',['createWallpaperContrast']],['src/content/wallpaperViewport.ts',['createWallpaperViewport']],['src/content/providerSurfaces.ts',['refreshProviderSurfaces']]])scripts.push(moduleSource(path,names));
+ const resources={};for(const name of ['chatgpt.css','reading-comfort.css','wallpaper-contrast.css'])resources['providers/'+name]='data:text/css;base64,'+fs.readFileSync(root+'/public/providers/'+name).toString('base64');resources['wallpapers/dusk.svg']='data:image/svg+xml;base64,'+fs.readFileSync(root+'/public/wallpapers/dusk.svg').toString('base64');
+ await page.setContent('<style>body{margin:0;font:16px/1.6 system-ui}main{height:800px;overflow:auto}section{max-width:700px;margin:30px auto}header{height:50px}</style><main><header>Chat title</header>'+Array.from({length:1500},(_,i)=>`<section ${i%2?'data-user-message-bubble':'data-markdown-text-style'}><p>Conversation text ${i} with <code>native code</code> and more words.</p></section>`).join('')+'<form><div style="background:white;border-radius:24px"><div id="prompt-textarea" class="ProseMirror" contenteditable="true">Input</div></div></form></main>');
+ await page.evaluate(({resources,styles,enabled})=>{
+  window.WALLPAPER_PRESETS=[{id:'dusk',title:'Dusk',path:'wallpapers/dusk.svg'}];window.PROVIDER_IDS=['chatgpt','claude','gemini'];window.styles=styles;
+  const settings={version:11,presetId:'dusk',enabled:enabled,readingComfort:'soft',opacity:1,blur:0,dimming:0,dimTone:'dark',fit:'cover',positionX:50,positionY:50,showChatControls:true,setupComplete:true,allowAnimations:false,providerOverrides:{},imageDataUrl:null,fileName:null};
+  window.chrome={runtime:{id:'local-probe',getURL:path=>resources[path],sendMessage:async()=>({ok:true})},storage:{local:{get:async()=>({llm_wallpaper_settings:settings})},onChanged:{addListener:()=>{}}}};
+  window.getProvider=()=>({id:'chatgpt',stylesheetPath:'providers/chatgpt.css',wallpaperViewportSelectors:['main'],readingSelectors:'[data-user-message-bubble], [data-markdown-text-style]'});
+  window.counts={geometry:0,frames:0,workMs:0,observerBatches:0,styles:0,ranges:0};
+  const orig=Element.prototype.getBoundingClientRect;Element.prototype.getBoundingClientRect=function(){counts.geometry++;return orig.call(this)};const raf=window.requestAnimationFrame;window.requestAnimationFrame=cb=>raf(t=>{const start=performance.now();counts.frames++;try{cb(t)}finally{counts.workMs+=performance.now()-start}});
+  const Observer=MutationObserver;window.MutationObserver=class extends Observer{constructor(cb){super((...a)=>{counts.observerBatches++;return cb(...a)})}};
+  const style=getComputedStyle;window.getComputedStyle=(...a)=>{counts.styles++;return style(...a)};
+  const rects=Range.prototype.getClientRects;Range.prototype.getClientRects=function(){counts.ranges++;return rects.call(this)};
+ },{resources,enabled:process.argv[2]!=='paused',styles:fs.readFileSync(root+'/src/content/quickControls.css','utf8')});
+ for(const script of scripts)await page.addScriptTag({content:script});
+ await page.addScriptTag({content:moduleSource('src/content/content.ts',[])});
+ await page.waitForTimeout(2000);await page.evaluate(()=>{for(const k of Object.keys(counts))counts[k]=0});
+ const session=await page.context().newCDPSession(page);await session.send('Performance.enable');const start=await session.send('Performance.getMetrics');
+ await session.send('Tracing.start',{categories:'devtools.timeline',transferMode:'ReportEvents'}); const costs={};session.on('Tracing.dataCollected',({value})=>{for(const e of value)if(e.ph==='X'&&['Layout','Paint','UpdateLayoutTree','RasterTask','FunctionCall'].includes(e.name))costs[e.name]=(costs[e.name]||0)+(e.dur||0)/1000});
+await page.mouse.move(600,400);for(let i=0;i<24;i++){await page.mouse.wheel(0,120);await page.waitForTimeout(160)} const done=new Promise(r=>session.once('Tracing.tracingComplete',r));await session.send('Tracing.end');await done;console.log('trace milliseconds',costs); await page.waitForTimeout(250);const end=await session.send('Performance.getMetrics');
+ const result=await page.evaluate(()=>({...counts,regions:document.querySelectorAll('.llm-comfort-region').length,tone:document.documentElement.dataset.llmWallpaperTone}));
+ result.metrics=Object.fromEntries(end.metrics.filter(m=>['TaskDuration','ScriptDuration','LayoutDuration','RecalcStyleDuration','JSHeapUsedSize'].includes(m.name)).map(m=>[m.name,m.value-(start.metrics.find(x=>x.name===m.name)?.value||0)]));
+ console.log(JSON.stringify(result,null,2));
+ if(process.argv[2]!=='paused'){
+ const checked=await page.evaluate(async()=>{
+ const main=document.querySelector('main');const row=document.createElement('section');row.dataset.markdownTextStyle='';row.style.display='contents';row.innerHTML='<p>Fresh streamed answer</p>';main.append(row);main.scrollTop=main.scrollHeight;
+ await new Promise(r=>setTimeout(r,450));const para=row.firstChild;const b=para.getBoundingClientRect();const ink=para.hasAttribute('data-llm-wallpaper-ink');const region=[...document.querySelectorAll('.llm-comfort-region')].some(n=>{const r=n.getBoundingClientRect();return b.left+5>=r.left&&b.left+5<r.right&&b.top+8>=r.top&&b.top+8<r.bottom}); return {ink,region};});console.log('new boxless message after scroll',checked);if(!checked.ink||!checked.region||result.geometry>1500)throw Error('Viewport regression');}
+ }finally{await browser.close()}})();

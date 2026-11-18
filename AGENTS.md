@@ -93,3 +93,11 @@ This is a single-context repository with `CONTEXT.md` and ADRs under `docs/adr/`
 ### Commit messages
 
 Use concise Conventional Commit messages focused on intent rather than a long change inventory. See `docs/agents/commit-messages.md` when writing or reviewing a commit message.
+
+### ChatGPT checkpoint
+
+Before changing ChatGPT or shared content rendering, read
+[the current provider baseline](docs/checkpoints/provider-baseline-2026-11-18/README.md)
+and [the older ChatGPT checkpoint](docs/checkpoints/chatgpt-2026-11-14/README.md).
+Preserve its confirmed behavior, review the affected regression coverage, and keep
+checkpoint snapshots intact. Respect the current user instructions about builds/testing.

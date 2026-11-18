@@ -1,0 +1,307 @@
+{
+  "date": "2026-11-18",
+  "git_head": "86635ac9e52d18ffb0c0be7a9aef6d9593d0ce8b",
+  "note": "Working-tree source checkpoint. HEAD is provenance only; uncommitted changes are included. Not a release build or complete repository backup.",
+  "files": [
+    {
+      "path": "bun.lock",
+      "snapshot": "source/bun.lock.snapshot",
+      "sha256": "b7a58f727994b5095f8467c1daa4ab064159f7a3a252a6e2a78da8d01dde0907",
+      "bytes": 18736
+    },
+    {
+      "path": "package.json",
+      "snapshot": "source/package.json.snapshot",
+      "sha256": "4739fba86fef302a2988a53dd2d2ae99cf55dc87d6a764b2ff8d0b9d6ae0e124",
+      "bytes": 951
+    },
+    {
+      "path": "playwright.config.ts",
+      "snapshot": "source/playwright.config.ts.snapshot",
+      "sha256": "72e1b055fe035f60086ad4935a85f293fa6b848bac377909b766909da8b81963",
+      "bytes": 707
+    },
+    {
+      "path": "popup.html",
+      "snapshot": "source/popup.html.snapshot",
+      "sha256": "e07f368348ebb31bd5afeeeeac096b45b45771aadd90e2a8611bc0c07a400dc6",
+      "bytes": 7853
+    },
+    {
+      "path": "public/manifest.json",
+      "snapshot": "source/public/manifest.json.snapshot",
+      "sha256": "57967a7815e95a702fc953bbd0601ac2a68ed8704b057ee9397a0cb2dac7e903",
+      "bytes": 1354
+    },
+    {
+      "path": "public/providers/chatgpt.css",
+      "snapshot": "source/public/providers/chatgpt.css.snapshot",
+      "sha256": "9aae1f18ba4b1a63721e267e9f3efd9ae57ac480fd3d27a999423197012faa45",
+      "bytes": 3437
+    },
+    {
+      "path": "public/providers/claude.css",
+      "snapshot": "source/public/providers/claude.css.snapshot",
+      "sha256": "5e972d578b1524a9ce77f5697add7e5c545c628f7703132ce83ea9b3972580a4",
+      "bytes": 1851
+    },
+    {
+      "path": "public/providers/gemini.css",
+      "snapshot": "source/public/providers/gemini.css.snapshot",
+      "sha256": "a1104f37f05b40624ffbd13176e1dbced81eb825ee441b2fc5284c6078f4d146",
+      "bytes": 1507
+    },
+    {
+      "path": "public/providers/reading-comfort.css",
+      "snapshot": "source/public/providers/reading-comfort.css.snapshot",
+      "sha256": "de5c5935767886f007425fb57c9eddf9f84104c2514e8ca3c4a8e76e3e660273",
+      "bytes": 875
+    },
+    {
+      "path": "public/providers/wallpaper-contrast.css",
+      "snapshot": "source/public/providers/wallpaper-contrast.css.snapshot",
+      "sha256": "2731ae5146fe85c0aa5217d489588f724ae957653eb766dada74612a1285acab",
+      "bytes": 647
+    },
+    {
+      "path": "scripts/diagnostics/long-session-probe.cjs",
+      "snapshot": "source/scripts/diagnostics/long-session-probe.cjs.snapshot",
+      "sha256": "266da0b1038d4df1bdb1c7b19642815819418cc9db568cae44e52aca09edd43a",
+      "bytes": 9155
+    },
+    {
+      "path": "scripts/diagnostics/scroll-burst-probe.cjs",
+      "snapshot": "source/scripts/diagnostics/scroll-burst-probe.cjs.snapshot",
+      "sha256": "50929f8bc3739387786b8be8428a585e61abf74cf7e5cd4f3e30d81fa051182f",
+      "bytes": 7203
+    },
+    {
+      "path": "src/background/background.ts",
+      "snapshot": "source/src/background/background.ts.snapshot",
+      "sha256": "858ce0a21631198dcdc132f68dd5528a438dd54f0d73a8e786106c6fbf606e83",
+      "bytes": 3942
+    },
+    {
+      "path": "src/content/chatTheme.ts",
+      "snapshot": "source/src/content/chatTheme.ts.snapshot",
+      "sha256": "4273a0d1af06a363f3615cd74afb9edb6ac66dc0e556e5f97085018c0ea5c48c",
+      "bytes": 2295
+    },
+    {
+      "path": "src/content/content.ts",
+      "snapshot": "source/src/content/content.ts.snapshot",
+      "sha256": "f328cdc9144f58b74047559e85b1401e072f66d3b184996ee8d57a35ec70ae6e",
+      "bytes": 13027
+    },
+    {
+      "path": "src/content/conversationCandidates.ts",
+      "snapshot": "source/src/content/conversationCandidates.ts.snapshot",
+      "sha256": "a4abd77a02d9bee276f8591a491200914c662878d35ba1ce272d7175c810b591",
+      "bytes": 2098
+    },
+    {
+      "path": "src/content/conversationVisibility.ts",
+      "snapshot": "source/src/content/conversationVisibility.ts.snapshot",
+      "sha256": "780679a50c3ee8ba8d0bd6afc486df900bb266089a2925478cee5e56e6a85a1e",
+      "bytes": 1047
+    },
+    {
+      "path": "src/content/providerSurfaces.ts",
+      "snapshot": "source/src/content/providerSurfaces.ts.snapshot",
+      "sha256": "7fef0ab1f847c4204cbc33f15537193d5b988cc0a83692aa34c591d27e692147",
+      "bytes": 3035
+    },
+    {
+      "path": "src/content/quickControls.css",
+      "snapshot": "source/src/content/quickControls.css.snapshot",
+      "sha256": "ce87ff1914e5d33e0bc0569955cb5e5a7d1aa09db831224129e8f5abe85ee993",
+      "bytes": 4962
+    },
+    {
+      "path": "src/content/quickControls.ts",
+      "snapshot": "source/src/content/quickControls.ts.snapshot",
+      "sha256": "114f65d57340fd2c4d909906f52d8fc20cb896c838b3fac797b34282ef403a19",
+      "bytes": 6939
+    },
+    {
+      "path": "src/content/readingComfort.ts",
+      "snapshot": "source/src/content/readingComfort.ts.snapshot",
+      "sha256": "0986d6c595bf40d9599d3a9f8037f0eee595f5a24cff42e2e1a97c7e41b4412f",
+      "bytes": 8773
+    },
+    {
+      "path": "src/content/wallpaperContrast.ts",
+      "snapshot": "source/src/content/wallpaperContrast.ts.snapshot",
+      "sha256": "dec9fa6c352983630ccca845b384ec1c4908427ab9da80e05a07b71818783775",
+      "bytes": 9326
+    },
+    {
+      "path": "src/content/wallpaperViewport.ts",
+      "snapshot": "source/src/content/wallpaperViewport.ts.snapshot",
+      "sha256": "c382360884059b11f5025c82c877998fe79abd4d17155e2fe1852cddecd7d186",
+      "bytes": 5756
+    },
+    {
+      "path": "src/popup/controls.ts",
+      "snapshot": "source/src/popup/controls.ts.snapshot",
+      "sha256": "bff5223fb9b36f05e14f1bd11293d0b6e6c0cad1e4dba8c0c439dfd91441c36f",
+      "bytes": 10767
+    },
+    {
+      "path": "src/popup/popup.css",
+      "snapshot": "source/src/popup/popup.css.snapshot",
+      "sha256": "36ccadc9c8f38a39e16492817f0ba3032c600aead36f933a92714ab551b3806c",
+      "bytes": 11080
+    },
+    {
+      "path": "src/popup/popup.ts",
+      "snapshot": "source/src/popup/popup.ts.snapshot",
+      "sha256": "2662bffc2c765a780200a28d3e45e096a2f3af1ff1cbfe5bab674c9f1109fc57",
+      "bytes": 7167
+    },
+    {
+      "path": "src/popup/toolbar.ts",
+      "snapshot": "source/src/popup/toolbar.ts.snapshot",
+      "sha256": "e85275a600082b9e240573427c116e6c68a98d1c905cd919f4e308522f419c4d",
+      "bytes": 5453
+    },
+    {
+      "path": "src/providers/chatgpt/adapter.ts",
+      "snapshot": "source/src/providers/chatgpt/adapter.ts.snapshot",
+      "sha256": "ae1990573bf5da5e99648c60ce652257cb4be7add5b1989c7aec4996427a6e06",
+      "bytes": 754
+    },
+    {
+      "path": "src/providers/claude/adapter.ts",
+      "snapshot": "source/src/providers/claude/adapter.ts.snapshot",
+      "sha256": "ba5bd1aad92e55566c1439129fde82a83e46b57a487dea895df630825fff7370",
+      "bytes": 650
+    },
+    {
+      "path": "src/providers/gemini/adapter.ts",
+      "snapshot": "source/src/providers/gemini/adapter.ts.snapshot",
+      "sha256": "b9e55c1e84d4878e292256bb8cc7eba1dc6c5b002842012c45e6b0d9d49bc61e",
+      "bytes": 440
+    },
+    {
+      "path": "src/providers/index.ts",
+      "snapshot": "source/src/providers/index.ts.snapshot",
+      "sha256": "90ee088ada5bb60942c28370785083f7992012fe81ab7b83c5c8ce39e542e2c9",
+      "bytes": 448
+    },
+    {
+      "path": "src/providers/types.ts",
+      "snapshot": "source/src/providers/types.ts.snapshot",
+      "sha256": "a83c37b9ad8636af497dcab51a24273c89d4f510c2f231c4c8b5edadd9ac0961",
+      "bytes": 405
+    },
+    {
+      "path": "src/utils/extensionContext.ts",
+      "snapshot": "source/src/utils/extensionContext.ts.snapshot",
+      "sha256": "71f61ce7b7e8329bbb9ce7d4fbaf21d9a56ddccd70cc0df18057166aa51c0f58",
+      "bytes": 1045
+    },
+    {
+      "path": "src/utils/imageCompressor.ts",
+      "snapshot": "source/src/utils/imageCompressor.ts.snapshot",
+      "sha256": "69d92f39ca26624d34556acaa4ffd5d082bfa12035a53ccf6b130a8c992efc3a",
+      "bytes": 2951
+    },
+    {
+      "path": "src/utils/storage.ts",
+      "snapshot": "source/src/utils/storage.ts.snapshot",
+      "sha256": "85ea80e2e5db6e409918b9e7ab62d0afef03b240b7d24450f3d885dd79726b58",
+      "bytes": 7442
+    },
+    {
+      "path": "src/utils/wallpaperContrast.ts",
+      "snapshot": "source/src/utils/wallpaperContrast.ts.snapshot",
+      "sha256": "f48cd9d3bfef8ef1606be19f35ce437c80f4fbea34dc6005d63a34dac518ff33",
+      "bytes": 2921
+    },
+    {
+      "path": "src/utils/wallpaperPresentation.ts",
+      "snapshot": "source/src/utils/wallpaperPresentation.ts.snapshot",
+      "sha256": "ecbedd6a61309fec5cab3b011b949897b189ad7da9bbc2bdd83a1eb307b2e965",
+      "bytes": 1756
+    },
+    {
+      "path": "src/utils/wallpaperSource.ts",
+      "snapshot": "source/src/utils/wallpaperSource.ts.snapshot",
+      "sha256": "a161132ffff14aae62e1464e3664297f413eea95dd38221fcacad57f2836d02a",
+      "bytes": 622
+    },
+    {
+      "path": "src/vite-env.d.ts",
+      "snapshot": "source/src/vite-env.d.ts.snapshot",
+      "sha256": "5e81c40120bef3b61ce8c8ed68349f82521247869abf856eead334bf13c1f72f",
+      "bytes": 117
+    },
+    {
+      "path": "src/wallpapers/presets.ts",
+      "snapshot": "source/src/wallpapers/presets.ts.snapshot",
+      "sha256": "db0aecfd514160561088256211c9fc32c223fc824b430993ea683cdafa88c81b",
+      "bytes": 235
+    },
+    {
+      "path": "tests/chatgpt-checkpoint.spec.ts",
+      "snapshot": "source/tests/chatgpt-checkpoint.spec.ts.snapshot",
+      "sha256": "d0fde5e885ef6a184adf970f28450bf1ce244e114ee73a41b06546a343447cf3",
+      "bytes": 6442
+    },
+    {
+      "path": "tests/chatgpt-idle-session.spec.ts",
+      "snapshot": "source/tests/chatgpt-idle-session.spec.ts.snapshot",
+      "sha256": "564a074ba8ba6e8720def96474187bbaca689a6c93c62cfddb2b4c8ae170d8f8",
+      "bytes": 2290
+    },
+    {
+      "path": "tests/chatgpt-performance.spec.ts",
+      "snapshot": "source/tests/chatgpt-performance.spec.ts.snapshot",
+      "sha256": "712d2c9dd575cfc9b78939c7134a808738113b49491825b3c03a2c1bb4370b87",
+      "bytes": 5472
+    },
+    {
+      "path": "tests/extension-fixture.ts",
+      "snapshot": "source/tests/extension-fixture.ts.snapshot",
+      "sha256": "075245e026ba920d4f7419b533230042909ba2c63e4899c82dc672db17e03d89",
+      "bytes": 3524
+    },
+    {
+      "path": "tests/provider-parity.spec.ts",
+      "snapshot": "source/tests/provider-parity.spec.ts.snapshot",
+      "sha256": "966fb37eb2176cfb76a21451e3373c0ad788495ebed258bd5e073cbed737b4f8",
+      "bytes": 4747
+    },
+    {
+      "path": "tests/wallpaper-contrast.test.ts",
+      "snapshot": "source/tests/wallpaper-contrast.test.ts.snapshot",
+      "sha256": "ef8cef637133210321b24d5d11e706e2f9befcb32a6bb65c0a2c9079ed2d00a4",
+      "bytes": 992
+    },
+    {
+      "path": "toolbar.html",
+      "snapshot": "source/toolbar.html.snapshot",
+      "sha256": "745013f8a23030c9974462a62a1d063780e319adc55009cd6ab911e47f16d8bb",
+      "bytes": 1447
+    },
+    {
+      "path": "tsconfig.json",
+      "snapshot": "source/tsconfig.json.snapshot",
+      "sha256": "5f65221212e1b00b736549fc479bf3c33dc52d9d1dc757a58a7fae12bc18c30e",
+      "bytes": 355
+    },
+    {
+      "path": "vite.config.ts",
+      "snapshot": "source/vite.config.ts.snapshot",
+      "sha256": "6e5c408b6d085ee2a32e36cacff8f91967e7b342f50fb3819a8f797cf6990955",
+      "bytes": 499
+    },
+    {
+      "path": "vite.content.config.ts",
+      "snapshot": "source/vite.content.config.ts.snapshot",
+      "sha256": "6581f9e5e1b6534348ec4199c56daa8a406450c1564512b0bec3601b8ba0601d",
+      "bytes": 391
+    }
+  ]
+}

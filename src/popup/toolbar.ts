@@ -1,12 +1,11 @@
 import { getProvider } from '../providers';
 import type { ProviderId } from '../providers/types';
-import { getEffectiveSettings, getSettings, normalizeSettings, type ReadingComfortMode, type WallpaperSettings } from '../utils/storage';
+import { getEffectiveSettings, getSettings, normalizeSettings, type WallpaperSettings } from '../utils/storage';
 import { resolveWallpaper } from '../utils/wallpaperSource';
 import { motionPreference, presentWallpaper } from '../utils/wallpaperPresentation';
 
 const sitePause = document.getElementById('sitePauseBtn') as HTMLButtonElement;
 const globalPause = document.getElementById('globalPauseBtn') as HTMLButtonElement;
-const comfort = document.getElementById('readingComfortInput') as HTMLSelectElement;
 const manage = document.getElementById('manageWallpaperBtn') as HTMLButtonElement;
 const errorNotice = document.getElementById('uploadError')!;
 const status = document.getElementById('saveStatus')!;
@@ -24,7 +23,6 @@ function render(settings: WallpaperSettings) {
   const effects = providerId ? getEffectiveSettings(settings, providerId) : settings;
   document.getElementById('providerName')!.textContent = name || 'Open a supported chat';
   document.getElementById('siteActions')!.hidden = !providerId;
-  document.getElementById('comfortControls')!.hidden = !providerId || !source;
   document.getElementById('contextNotice')!.textContent = !providerId ? 'Works on ChatGPT, Claude, and Gemini. Open one to control this site.'
     : !source ? `Choose a wallpaper to personalize ${name}. Your image is shared across supported chats.`
     : !settings.enabled ? 'Wallpaper is paused everywhere. Resume everywhere to use site controls.'
@@ -35,9 +33,6 @@ function render(settings: WallpaperSettings) {
   globalPause.textContent = settings.enabled ? 'Pause everywhere' : 'Resume everywhere';
   globalPause.disabled = !source;
   for (const button of [sitePause, globalPause, manage]) button.setAttribute('aria-disabled', String(busy || button.disabled));
-  comfort.disabled = !providerId || !source;
-  comfort.setAttribute('aria-disabled', String(busy || comfort.disabled));
-  comfort.value = effects.readingComfort;
   manage.textContent = source ? 'Edit wallpaper' : 'Choose wallpaper';
   document.getElementById('fileNameDisplay')!.textContent = source?.label || 'No wallpaper selected';
   const version = ++previewVersion;
@@ -70,11 +65,6 @@ sitePause.addEventListener('click', () => {
   if (providerId && saved && !sitePause.disabled) void save({ enabled: !(saved.providerOverrides[providerId]?.enabled ?? true) }, providerId);
 });
 globalPause.addEventListener('click', () => { if (saved && !globalPause.disabled) void save({ enabled: !saved.enabled }); });
-comfort.addEventListener('change', () => {
-  if (busy || !providerId || comfort.disabled) { if (saved) render(saved); return; }
-  void save({ readingComfort: comfort.value as ReadingComfortMode }, providerId);
-});
-comfort.addEventListener('click', event => { if (busy) event.preventDefault(); });
 manage.addEventListener('click', async () => {
   if (busy) return;
   errorNotice.hidden = true;

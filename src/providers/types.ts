@@ -6,5 +6,7 @@ export interface WallpaperProviderAdapter {
   matches(url: URL): boolean;
   stylesheetPath: string;
   readingSelectors: string;
+  wallpaperViewportAnchorSelectors?: string;
+  wallpaperSidebarSelectors?: string;
   wallpaperViewportSelectors: readonly string[];
 }

@@ -2,7 +2,9 @@
 export function watchChatTheme(host: HTMLElement, onChange?: (theme: 'light' | 'dark') => void) {
   const preference = matchMedia('(prefers-color-scheme: dark)');
   const attributes = ['class', 'style', 'data-theme', 'data-mode', 'data-color-mode'];
+  let previous: 'light' | 'dark' | undefined;
   function update() {
+    if (document.hidden) return;
     const roots = [document.documentElement, document.body].filter((node): node is HTMLElement => !!node);
     let theme: 'light' | 'dark' | undefined;
     for (const node of roots) {
@@ -15,21 +17,29 @@ export function watchChatTheme(host: HTMLElement, onChange?: (theme: 'light' | '
       if (scheme === 'dark' || scheme === 'light') { theme = scheme; break; }
     }
     const resolved = theme ?? (preference.matches ? 'dark' : 'light');
-    host.dataset.theme = resolved;
-    onChange?.(resolved);
+    if (host.dataset.theme !== resolved) host.dataset.theme = resolved;
+    if (previous !== resolved) { previous = resolved; onChange?.(resolved); }
   }
+  let bodyObserver: MutationObserver | undefined;
   const observer = new MutationObserver(update);
   observer.observe(document.documentElement, { attributes: true, attributeFilter: attributes });
   if (document.body) observer.observe(document.body, { attributes: true, attributeFilter: attributes });
   else {
-    const bodyObserver = new MutationObserver(() => {
+    bodyObserver = new MutationObserver(() => {
       if (!document.body) return;
       observer.observe(document.body, { attributes: true, attributeFilter: attributes });
-      bodyObserver.disconnect();
+      bodyObserver?.disconnect();
       update();
     });
     bodyObserver.observe(document.documentElement, { childList: true });
   }
+  document.addEventListener('visibilitychange', update);
   preference.addEventListener('change', update);
   update();
+  return () => {
+    observer.disconnect();
+    bodyObserver?.disconnect();
+    preference.removeEventListener('change', update);
+    document.removeEventListener('visibilitychange', update);
+  };
 }

@@ -1,3 +1,4 @@
+import { hasExtensionContext, isInvalidatedContext } from '../utils/extensionContext';
 import type { WallpaperProviderAdapter } from '../providers/types';
 import { getEffectiveSettings, type ReadingComfortMode, type WallpaperSettings } from '../utils/storage';
 import { resolveWallpaper } from '../utils/wallpaperSource';
@@ -8,7 +9,8 @@ export function createQuickControls(provider: WallpaperProviderAdapter, onThemeC
   const host = document.createElement('div');
   host.id = 'llm-wallpaper-controls';
   host.dataset.input = 'keyboard';
-  watchChatTheme(host, onThemeChange);
+  const stopTheme = watchChatTheme(host, onThemeChange);
+  const events = new AbortController();
   const root = host.attachShadow({ mode: 'open' });
   const style = document.createElement('style');
   style.textContent = styles;
@@ -73,6 +75,11 @@ export function createQuickControls(provider: WallpaperProviderAdapter, onThemeC
   }
 
   async function act(action: string, value?: boolean | ReadingComfortMode) {
+    if (!hasExtensionContext()) {
+      setOpen(true);
+      status.textContent = 'Extension updated. Refresh this page to reconnect.';
+      return;
+    }
     if (busy) return;
     busy = true;
     render(saved);
@@ -83,7 +90,9 @@ export function createQuickControls(provider: WallpaperProviderAdapter, onThemeC
       status.textContent = action === 'open-settings' ? '' : 'Saved';
     } catch (error) {
       setOpen(true);
-      status.textContent = error instanceof Error ? error.message : 'Could not save. Please try again.';
+      status.textContent = isInvalidatedContext(error) || !hasExtensionContext()
+        ? 'Extension updated. Refresh this page to reconnect.'
+        : error instanceof Error ? error.message : 'Could not save. Please try again.';
     } finally {
       busy = false;
       pendingComfort = undefined;
@@ -109,15 +118,16 @@ export function createQuickControls(provider: WallpaperProviderAdapter, onThemeC
       event.stopPropagation();
       setOpen(false, true);
     }
-  }, true);
+  }, { capture: true, signal: events.signal });
   document.addEventListener('pointerdown', (event) => {
     if (event.composedPath().includes(host)) host.dataset.input = 'pointer';
     if (!event.composedPath().includes(host)) setOpen(false);
-  }, true);
+  }, { capture: true, signal: events.signal });
   function reportMotionError() {
     motionError = true;
     const message = 'Could not make a still frame. Choose another image or allow animation in settings.';
     status.textContent = message; notice.textContent = message; toggle.title = message;
   }
-  return { host, render, reportMotionError };
+  function destroy() { stopTheme(); events.abort(); host.remove(); }
+  return { host, render, reportMotionError, destroy };
 }

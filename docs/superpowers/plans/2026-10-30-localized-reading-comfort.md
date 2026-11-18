@@ -1,6 +1,6 @@
 # Localized reading comfort
 
-Supersedes the three-mode/full-container design in `2026-10-30-comfort-modes-fix.md`. Owner rejected Solid as effectively hiding the wallpaper, rejected page-wide Soft blur, and requires zero comfort treatment on new-chat screens.
+Supersedes the retired opaque-lane and three-mode/full-container designs (their obsolete implementation plans were removed during cleanup). Owner rejected Solid as effectively hiding the wallpaper, rejected page-wide Soft blur, and requires zero comfort treatment on new-chat screens.
 
 Root cause: provider conversation wrappers span the available main area. Measuring their boxes and merging overlapping regions erased the distinction between text and surrounding wallpaper. Even the composer-only welcome treatment was unwanted.
 

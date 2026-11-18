@@ -3,6 +3,7 @@ import { compressImageToDataUrl } from '../utils/imageCompressor';
 import { WALLPAPER_PRESETS } from '../wallpapers/presets';
 import { resolveWallpaper } from '../utils/wallpaperSource';
 import { motionPreference, needsStillFrame, presentWallpaper } from '../utils/wallpaperPresentation';
+import { analyzeWallpaper } from '../utils/wallpaperContrast';
 import { getEffectiveSettings, type WallpaperSettings } from '../utils/storage';
 import { PROVIDER_IDS, type ProviderId } from '../providers/types';
 
@@ -26,6 +27,7 @@ function renderSetup(settings: WallpaperSettings) {
   const wallpaper = document.getElementById('previewWallpaper')!;
   const url = source?.url || chrome.runtime.getURL(WALLPAPER_PRESETS[0]!.path);
   const version = ++previewVersion;
+  delete wallpaper.parentElement!.dataset.wallpaperTone;
   if (needsStillFrame(url, settings.allowAnimations, !effects.enabled)) wallpaper.style.backgroundImage = 'none';
   void presentWallpaper(url, settings.allowAnimations, !effects.enabled).then(presentation => {
     if (version !== previewVersion) return;
@@ -34,6 +36,13 @@ function renderSetup(settings: WallpaperSettings) {
     wallpaper.style.backgroundSize = effects.fit;
     wallpaper.style.filter = `blur(${effects.blur}px)`;
     wallpaper.style.backgroundPosition = `${effects.positionX}% ${effects.positionY}%`;
+    if (source && effects.enabled) {
+      const box = wallpaper.getBoundingClientRect();
+      const theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      void analyzeWallpaper(presentation, effects, theme, box.width, box.height, effects.fit).then(tone => {
+        if (version === previewVersion) wallpaper.parentElement!.dataset.wallpaperTone = tone;
+      }).catch(() => { /* Keep the native preview ink if local sampling is unavailable. */ });
+    }
   }).catch(() => { if (version === previewVersion) wallpaper.style.backgroundImage = 'none'; });
   const shade = document.getElementById('previewShade')!;
   shade.style.background = source ? (effects.dimTone === 'dark' ? '#000' : '#fff') : 'transparent';
