@@ -387,8 +387,15 @@ test('Offline presets retain the upload and Remove clears both sources', async (
   await extensionContext.setOffline(true);
   await settings.getByRole('radio', { name: 'Dusk', exact: true }).check();
   await expect(page.locator('#llm-wallpaper-overlay')).toHaveCSS('background-image', /wallpapers\/dusk.svg/);
-  await expect(settings.getByRole('img', { name: 'Dusk', exact: true })).toBeVisible();
-  expect(await settings.getByRole('img', { name: 'Dusk', exact: true }).evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+  const preview = settings.locator('#previewWallpaper');
+  await expect(preview).toBeVisible();
+  await expect(preview).toHaveCSS('background-image', /wallpapers\/dusk.svg/);
+  expect(await preview.evaluate(async element => {
+    const image = new Image();
+    image.src = getComputedStyle(element).backgroundImage.slice(5, -2);
+    await image.decode();
+    return image.naturalWidth;
+  })).toBeGreaterThan(0);
   await page.reload();
   await expect(page.locator('#llm-wallpaper-overlay')).toHaveCSS('background-image', /wallpapers\/dusk.svg/);
   await settings.getByRole('radio', { name: 'My image', exact: true }).check();

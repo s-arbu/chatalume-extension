@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-04",
+  "git_head": "aad5457d37835378a0922e4cddabcfc48813cbbf",
+  "note": "Working-tree Claude checkpoint. Git HEAD records capture provenance. The source copies include uncommitted changes.",
+  "files": [
+    {
+      "path": "public/providers/claude.css",
+      "snapshot": "source/public/providers/claude.css.snapshot",
+      "sha256": "5e972d578b1524a9ce77f5697add7e5c545c628f7703132ce83ea9b3972580a4",
+      "bytes": 1851
+    },
+    {
+      "path": "src/providers/claude/adapter.ts",
+      "snapshot": "source/src/providers/claude/adapter.ts.snapshot",
+      "sha256": "d5ced04c4911e6be9c7a36b000ea7ff82f8f36cabe8a1f8661791c6659f8facb",
+      "bytes": 712
+    },
+    {
+      "path": "src/content/wallpaperViewport.ts",
+      "snapshot": "source/src/content/wallpaperViewport.ts.snapshot",
+      "sha256": "45082dd2be1233963972b3fe1bd4934eeb0718c1a5991f748bb06541366f546b",
+      "bytes": 5476
+    },
+    {
+      "path": "tests/wallpaper-viewport.spec.ts",
+      "snapshot": "source/tests/wallpaper-viewport.spec.ts.snapshot",
+      "sha256": "ce3f7e1ac5c87458320e72ddf445cb255980bfce590d5c1b9f1d96a9e98aed52",
+      "bytes": 6288
+    }
+  ]
+}

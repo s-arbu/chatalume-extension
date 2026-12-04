@@ -8,6 +8,7 @@ for (const theme of ['light', 'dark'] as const) {
       contentType: 'text/html',
       body: `<!doctype html><html><style>
         *{box-sizing:border-box}body{margin:0;display:flex;height:100vh;font:16px/1.6 system-ui;color:${theme === 'light' ? '#18181b' : '#f4f4f5'}}
+        #root{flex:1;min-width:0}
         .shell-debug-panel-margins{height:100vh;width:100%;background:#eee}
         .shell-frame{position:relative;display:flex;height:100%}
         .shell-frame::before{content:'';position:absolute;inset:0;background:#fff;pointer-events:none}

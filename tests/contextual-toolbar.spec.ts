@@ -20,12 +20,14 @@ for (const site of TARGET_SITES) test(`${site.name}: actual toolbar scopes every
   expect(await reopened.evaluate("document.querySelector('#sitePauseBtn').textContent")).toBe(`Resume on ${site.name}`);
   await reopened.evaluate("document.querySelector('#sitePauseBtn').click()");
   await expect(page.locator('#llm-wallpaper-overlay')).toBeAttached();
+  await expect.poll(() => reopened.evaluate("document.querySelector('#globalPauseBtn').getAttribute('aria-disabled')")).toBe('false');
   await reopened.evaluate("document.querySelector('#globalPauseBtn').click()");
   await expect(other.locator('#llm-wallpaper-overlay')).toHaveCount(0);
   await expect.poll(() => reopened.evaluate("document.querySelector('#sitePauseBtn').disabled")).toBe(true);
   expect(await reopened.evaluate("document.querySelector('#contextNotice').textContent")).toContain('everywhere');
   await reopened.evaluate("document.querySelector('#globalPauseBtn').click()");
   await expect(page.locator('#llm-wallpaper-overlay')).toBeAttached();
+  await expect.poll(() => reopened.evaluate("document.querySelector('#manageWallpaperBtn').getAttribute('aria-disabled')")).toBe('false');
   expect(await reopened.evaluate("document.querySelector('#readingComfortInput')")).toBeNull();
   await reopened.evaluate("document.querySelector('#manageWallpaperBtn').click()");
   await expect(settings).toHaveURL(new RegExp(`#provider=${site.name.toLowerCase()}$`));

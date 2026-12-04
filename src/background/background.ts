@@ -5,11 +5,15 @@ import { getProvider } from '../providers';
 async function openWallpaperSettings(providerId?: ProviderId) {
   const base = chrome.runtime.getURL('popup.html');
   const url = `${base}#provider=${providerId || 'global'}`;
-  const tabs = await chrome.tabs.query({ url: `${base}*` });
-  const existing = tabs.find(tab => tab.id !== undefined);
-  if (existing?.id !== undefined) {
-    await chrome.tabs.update(existing.id, { active: true, url });
-    await chrome.windows.update(existing.windowId, { focused: true });
+  // Find our own editor without relying on tabs.query URL permissions.
+  const contexts = await chrome.runtime.getContexts?.({ contextTypes: ['TAB'] });
+  const editor = contexts?.find(context => context.tabId >= 0 && context.documentUrl?.split('#')[0] === base);
+  const legacyTab = contexts === undefined ? (await chrome.tabs.query({ url: `${base}*` })).find(tab => tab.id !== undefined) : undefined;
+  const tabId = editor?.tabId ?? legacyTab?.id;
+  const windowId = editor?.windowId ?? legacyTab?.windowId;
+  if (tabId !== undefined && windowId !== undefined) {
+    await chrome.tabs.update(tabId, { active: true, url });
+    await chrome.windows.update(windowId, { focused: true });
   } else await chrome.tabs.create({ url });
 }
 

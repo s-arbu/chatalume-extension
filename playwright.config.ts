@@ -8,6 +8,7 @@ export default defineConfig({
   testDir: './tests',
   testMatch: '**/*.spec.ts',
   fullyParallel: true,
+  workers: process.env.CI ? 2 : undefined,
   timeout: 30_000,
   reporter: [['html', { outputFolder: 'playwright-report', open: 'never' }]],
   use: {

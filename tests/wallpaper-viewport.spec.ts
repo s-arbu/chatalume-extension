@@ -8,7 +8,7 @@ for (const site of TARGET_SITES) {
       ${pane}{display:block;position:fixed;left:288px;right:0;top:0;bottom:0;transition:left 180ms linear}
       body.collapsed aside{width:64px}body.collapsed ${pane}{left:64px}body.hidden aside{display:none}body.hidden ${pane}{left:0}
       body.mobile aside{width:288px;z-index:10}body.mobile ${pane}{left:0}
-    </style></head><body><aside>Navigation</aside><${pane}><button id="collapse" onclick="document.body.classList.toggle('collapsed')">Collapse sidebar</button><button id="hide" onclick="document.body.classList.toggle('hidden')">Hide sidebar</button><button id="mobile" onclick="document.body.classList.toggle('mobile')">Mobile drawer</button><p>Chat area</p></${pane}></body></html>` }));
+    </style></head><body><aside>Navigation</aside><${pane}><button id="collapse" onclick="document.body.classList.toggle('collapsed')">Collapse sidebar</button><button id="hide" onclick="document.body.classList.toggle('hidden')">Hide sidebar</button><button id="mobile" onclick="document.body.classList.toggle('mobile')">Mobile drawer</button><p>Chat area</p>${site.name === 'Claude' ? '<div data-testid="chat-input">Composer</div>' : ''}</${pane}></body></html>` }));
     const settings = await openSettings(extensionContext);
     await settings.getByRole('radio', { name: 'Dusk', exact: true }).check();
     const page = await extensionContext.newPage(); await page.setViewportSize({ width: 1280, height: 800 }); await page.goto(site.url);
@@ -20,6 +20,7 @@ for (const site of TARGET_SITES) {
       }).toBe(true);
     }
     await fits(288);
+    await expect(overlay).toHaveCSS('background-size', '100% 100%, cover');
     await page.getByRole('button', { name: 'Collapse sidebar', exact: true }).click(); await fits(64);
     await page.getByRole('button', { name: 'Collapse sidebar', exact: true }).click(); await fits(288);
     await page.setViewportSize({ width: 1100, height: 700 }); await fits(288);
@@ -46,9 +47,32 @@ for (const site of TARGET_SITES) {
       return Math.max(...samples);
     });
     expect(drift).toBeLessThan(25); await fits(280, 980);
-    // Missing/hidden layout evidence falls back to the window instead of a stale crop.
-    await page.locator(pane).evaluate(el => { (el as HTMLElement).style.display = 'none'; }); await fits(0);
+    // Drop stale pane bounds. Claude can still identify the remaining visible aside.
+    const fallbackLeft = site.name === 'Claude' ? 288 : 0;
+    await page.locator(pane).evaluate(el => { (el as HTMLElement).style.display = 'none'; }); await fits(fallbackLeft);
     await page.locator(pane).evaluate(el => { (el as HTMLElement).style.display = 'block'; }); await fits(280, 980);
-    await page.locator(pane).evaluate(el => el.remove()); await fits(0);
+    await page.locator(pane).evaluate(el => el.remove()); await fits(fallbackLeft);
   });
 }
+
+test('Claude expands the wallpaper when the sidebar wrapper clips its full-width panel', async ({ extensionContext }) => {
+  await extensionContext.route('https://claude.ai/**', route => route.fulfill({ contentType: 'text/html', body: `<!doctype html><html><style>
+    body{margin:0}aside,main{position:fixed;top:0;bottom:0}
+    aside{left:0;width:288px;overflow:clip}main{left:288px;right:0}
+    .dframe-sidebar{position:absolute;width:288px;height:100%}
+    body.closed aside{width:0}body.closed main{left:0}body.closed .dframe-sidebar{left:-4px}
+    </style><body><aside aria-label="Sidebar"><div class="dframe-sidebar"></div></aside>
+    <main data-testid="chat-column"><button onclick="document.body.classList.toggle('closed')">Toggle sidebar</button>
+    <div data-testid="chat-input">Composer</div></main></body></html>` }));
+  const settings = await openSettings(extensionContext);
+  await settings.getByRole('radio', { name: 'Dusk', exact: true }).check();
+  const page = await extensionContext.newPage();
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('https://claude.ai/new');
+  const overlay = page.locator('#llm-wallpaper-overlay');
+  const toggle = page.getByRole('button', { name: 'Toggle sidebar' });
+  for (const [index, left] of [288, 0, 288].entries()) {
+    await expect.poll(() => overlay.boundingBox()).toEqual({ x: left, y: 0, width: 1280 - left, height: 800 });
+    if (index < 2) await toggle.click();
+  }
+});

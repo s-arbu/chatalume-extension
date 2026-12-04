@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.2
@@ -27,10 +27,6 @@ jobs:
         run: |
           echo "### Browser: Playwright-managed Chromium" >> "$GITHUB_STEP_SUMMARY"
           echo "Playwright: $(bunx playwright --version)" >> "$GITHUB_STEP_SUMMARY"
-      - name: Start virtual display
-        run: Xvfb :99 -screen 0 1280x720x24 &
-      - name: Set display
-        run: echo "DISPLAY=:99" >> "$GITHUB_ENV"
       - name: Restore authenticated Playwright state
         id: auth-state
         env:
@@ -39,22 +35,22 @@ jobs:
           if [ -z "$PLAYWRIGHT_AUTH_STATE_B64" ]; then
             echo "authenticated=false" >> "$GITHUB_OUTPUT"
             echo "No authenticated Playwright state configured; running public-page checks."
+            echo "Public-page checks only. Signed-in checks require PLAYWRIGHT_AUTH_STATE_B64." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           mkdir -p playwright/.auth
           printf '%s' "$PLAYWRIGHT_AUTH_STATE_B64" | base64 --decode > playwright/.auth/storageState.json
           echo "authenticated=true" >> "$GITHUB_OUTPUT"
+          echo "Running public-page and signed-in checks." >> "$GITHUB_STEP_SUMMARY"
       - name: Run unit tests
         run: bun run test:unit
       - name: Build extension
         run: bun run build
       - name: Run DOM Assertion Tests
-        env:
-          PLAYWRIGHT_CHANNEL: chromium
         run: bun run test:monitor
       - name: Upload Playwright report on failure
         if: ${{ failure() && steps.auth-state.outputs.authenticated != 'true' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: playwright-report
           path: |

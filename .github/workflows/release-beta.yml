@@ -17,8 +17,9 @@ permissions:
 jobs:
   build-and-release:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           ref: ${{ inputs.release_tag || github.ref }}
       - uses: oven-sh/setup-bun@v2
@@ -30,16 +31,25 @@ jobs:
         run: bun run build
       - name: Check types and unit tests
         run: bunx tsc --noEmit && bun run test:unit
+      - name: Validate release tag and build
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag || github.ref_name }}
+        run: bun scripts/check-release.ts "$RELEASE_TAG"
       - name: Install Chromium
         run: bunx playwright install --with-deps chromium
       - name: Check wallpaper behavior
         run: bun run test:browser
       - name: Package release zip
-        env:
-          RELEASE_TAG: ${{ inputs.release_tag || github.ref_name }}
-        run: |
-          bun scripts/check-release.ts "$RELEASE_TAG"
-          bun scripts/package-release.ts
+        run: bun scripts/package-release.ts
+      - name: Upload browser failure report
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: beta-regression-report
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
       - name: Prepare draft GitHub prerelease
         uses: softprops/action-gh-release@v2
         with:

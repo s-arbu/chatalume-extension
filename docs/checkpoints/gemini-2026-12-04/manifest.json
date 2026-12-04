@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-04",
+  "git_head": "aad5457d37835378a0922e4cddabcfc48813cbbf",
+  "note": "Working-tree Gemini checkpoint. Git HEAD identifies the parent source state. The snapshot includes uncommitted changes.",
+  "files": [
+    {
+      "path": "public/providers/gemini.css",
+      "snapshot": "source/public/providers/gemini.css.snapshot",
+      "sha256": "a1104f37f05b40624ffbd13176e1dbced81eb825ee441b2fc5284c6078f4d146",
+      "bytes": 1507
+    },
+    {
+      "path": "src/providers/gemini/adapter.ts",
+      "snapshot": "source/src/providers/gemini/adapter.ts.snapshot",
+      "sha256": "b9e55c1e84d4878e292256bb8cc7eba1dc6c5b002842012c45e6b0d9d49bc61e",
+      "bytes": 440
+    },
+    {
+      "path": "src/content/wallpaperViewport.ts",
+      "snapshot": "source/src/content/wallpaperViewport.ts.snapshot",
+      "sha256": "45082dd2be1233963972b3fe1bd4934eeb0718c1a5991f748bb06541366f546b",
+      "bytes": 5476
+    },
+    {
+      "path": "src/content/content.ts",
+      "snapshot": "source/src/content/content.ts.snapshot",
+      "sha256": "f328cdc9144f58b74047559e85b1401e072f66d3b184996ee8d57a35ec70ae6e",
+      "bytes": 13027
+    },
+    {
+      "path": "src/content/wallpaperContrast.ts",
+      "snapshot": "source/src/content/wallpaperContrast.ts.snapshot",
+      "sha256": "dec9fa6c352983630ccca845b384ec1c4908427ab9da80e05a07b71818783775",
+      "bytes": 9326
+    },
+    {
+      "path": "tests/wallpaper-viewport.spec.ts",
+      "snapshot": "source/tests/wallpaper-viewport.spec.ts.snapshot",
+      "sha256": "378a198fec74fe5fffc4cf1c7d2d21ef81d9cf07d7bad4351870b10c3576da89",
+      "bytes": 4821
+    }
+  ]
+}

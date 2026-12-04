@@ -94,10 +94,18 @@ This is a single-context repository with `CONTEXT.md` and ADRs under `docs/adr/`
 
 Use concise Conventional Commit messages focused on intent rather than a long change inventory. See `docs/agents/commit-messages.md` when writing or reviewing a commit message.
 
-### ChatGPT checkpoint
+### Provider checkpoints
 
 Before changing ChatGPT or shared content rendering, read
 [the current provider baseline](docs/checkpoints/provider-baseline-2026-11-18/README.md)
 and [the older ChatGPT checkpoint](docs/checkpoints/chatgpt-2026-11-14/README.md).
 Preserve its confirmed behavior, review the affected regression coverage, and keep
 checkpoint snapshots intact. Respect the current user instructions about builds/testing.
+
+Before changing Gemini sidebar geometry or shared wallpaper fit, also read
+[the Gemini checkpoint](docs/checkpoints/gemini-2026-12-04/README.md).
+Preserve the saved image fit at every sidebar width.
+
+Before changing Claude sidebar geometry, read
+[the Claude checkpoint](docs/checkpoints/claude-2026-12-04/README.md).
+Use the visible sidebar wrapper for the wallpaper boundary when it clips an inner panel.

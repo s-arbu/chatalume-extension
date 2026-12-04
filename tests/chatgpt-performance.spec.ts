@@ -71,7 +71,7 @@ test('Writing editors do not enter an attribute repair loop with automatic ink',
   });
   await page.goto('https://chatgpt.com/c/editor-performance');
   await expect(page.locator('html')).toHaveAttribute('data-llm-wallpaper-tone', 'dark');
-  await expect(page.locator('section p')).toHaveAttribute('data-llm-wallpaper-ink', '');
+  await expect(page.locator('main [data-markdown-text-style] p')).toHaveAttribute('data-llm-wallpaper-ink', '');
   await page.waitForTimeout(500);
   expect(await page.evaluate(() => (window as any).editorResets)).toBe(0);
   await expect(page.locator('.ProseMirror [data-llm-wallpaper-ink]')).toHaveCount(0);

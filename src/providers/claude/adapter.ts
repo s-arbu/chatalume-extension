@@ -6,6 +6,7 @@ export const claudeProvider: WallpaperProviderAdapter = {
   stylesheetPath: 'providers/claude.css',
   wallpaperViewportSelectors: ['main', '[role="main"]'],
   wallpaperViewportAnchorSelectors: '[data-testid="chat-input"], .ProseMirror',
-  wallpaperSidebarSelectors: '.dframe-sidebar, aside[aria-label="Sidebar"], nav[aria-label="Sidebar"], aside',
+  // The inner dframe can stay full-width inside a clipped, zero-width aside.
+  wallpaperSidebarSelectors: '.dframe-sidebar:not(aside *), nav[aria-label="Sidebar"], aside',
   readingSelectors: '[data-testid="user-message"], [data-user-message-bubble="true"], .font-claude-response, .font-claude-response-body, .font-claude-message, .standard-markdown'
 };

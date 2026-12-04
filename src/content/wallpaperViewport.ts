@@ -58,10 +58,9 @@ export function createWallpaperViewport(provider: WallpaperProviderAdapter) {
         if (style.visibility === 'hidden' || style.display === 'none' || box.height < innerHeight / 2 || box.right <= 0 || box.left > 1 || box.width >= innerWidth / 2) continue;
         sidebarEdge = Math.max(sidebarEdge, box.right);
       }
-      left = Math.max(left, sidebarEdge);
-      // Keep ChatGPT/Claude's chosen fit; resizing the pane must not add letterboxing.
-      if (provider.id === 'gemini' && left > 96) overlay.style.setProperty('--llm-wallpaper-viewport-fit', 'contain');
-      else overlay.style.removeProperty('--llm-wallpaper-viewport-fit');
+      // A pane identified through the composer already reflects docked navigation.
+      // A drawer floating over it does not change the wallpaper bounds.
+      if (!anchoredPane) left = Math.max(left, sidebarEdge);
     }
     for (const node of observed) if (!nextObserved.has(node)) { resize.unobserve(node); observed.delete(node); }
     for (const node of nextObserved) if (!observed.has(node)) { resize.observe(node); observed.add(node); }
