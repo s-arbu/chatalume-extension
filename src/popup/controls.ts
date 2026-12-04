@@ -1,3 +1,4 @@
+import { reportTesterFailure } from '../tester/diagnostics';
 import { DEFAULT_EFFECTS, getEffectiveSettings, getSettings, normalizeSettings, type ReadingComfortMode, type WallpaperSettings } from '../utils/storage';
 import { PROVIDER_IDS, type ProviderId } from '../providers/types';
 import { resolveWallpaper } from '../utils/wallpaperSource';
@@ -116,6 +117,7 @@ export async function persistSettings(patch: Partial<WallpaperSettings> | null, 
     return true;
   } catch (error) {
     if (!signal?.aborted) {
+      if (__CHATALUME_TESTER__) void reportTesterFailure('settings-save-failed');
       uploadError.textContent = error instanceof Error ? error.message : 'Could not save. Please try again.';
       uploadError.hidden = false;
     }

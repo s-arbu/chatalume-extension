@@ -1,10 +1,11 @@
 import { defineConfig } from 'vite';
 import { resolve } from 'path';
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
+  define: { __CHATALUME_TESTER__: mode === 'tester' },
   publicDir: 'public',
   build: {
-    outDir: 'dist',
+    outDir: mode === 'tester' ? 'dist-testers' : 'dist',
     emptyOutDir: true,
     rollupOptions: {
       input: {
@@ -17,4 +18,4 @@ export default defineConfig({
       }
     }
   }
-});
+}));

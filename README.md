@@ -229,3 +229,7 @@ The release workflow now creates a draft prerelease rather than automatically pu
 Default wallpaper visibility is now 100%. Existing saved opacity and provider overrides are preserved; uploading another image does not reset intentional adjustments. Reset effects returns visibility to 100%, leaving wallpaper selection, pause and reading-comfort choices intact. Mist, Dusk and Paper now contain original generated landscape artwork bundled offline at 2560×1440.
 
 Use `bun run build:release` for the GitHub-only extension ZIP and its `.zip.sha256` sidecar. See [tester instructions](docs/releases/v0.2.0-testers.md). The website remains unpublished; legacy `build:prerelease` also packages the unused website draft and is not the tester handoff. Public store/website sign-off remains separate.
+
+## Contributing and tester builds
+
+See [contribution.md](contribution.md) for bug reports, local checks, and pull request review. Run `bun run build:tester` and load `dist-testers` as an unpacked extension to review the Tester Edition. Disable the regular edition while testing so the two copies do not both style the same tabs. The tester build uses a separate settings store and includes first-install hints and optional diagnostics.

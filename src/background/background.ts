@@ -1,6 +1,9 @@
 import { DEFAULT_EFFECTS, READING_COMFORT_MODES, normalizeSettings, saveProviderSettings, saveSettings } from '../utils/storage';
 import { PROVIDER_IDS, type ProviderId } from '../providers/types';
 import { getProvider } from '../providers';
+import { registerTesterWorker } from '../tester/worker';
+
+if (__CHATALUME_TESTER__) registerTesterWorker();
 
 async function openWallpaperSettings(providerId?: ProviderId) {
   const base = chrome.runtime.getURL('popup.html');

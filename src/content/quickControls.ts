@@ -3,6 +3,8 @@ import type { WallpaperProviderAdapter } from '../providers/types';
 import { getEffectiveSettings, type ReadingComfortMode, type WallpaperSettings } from '../utils/storage';
 import { resolveWallpaper } from '../utils/wallpaperSource';
 import styles from './quickControls.css?inline';
+import { reportTesterFailure } from '../tester/diagnostics';
+import { mountTesterHint } from '../tester/onboarding';
 import { watchChatTheme } from './chatTheme';
 
 export function createQuickControls(provider: WallpaperProviderAdapter, onThemeChange?: (theme: 'light' | 'dark') => void) {
@@ -47,6 +49,8 @@ export function createQuickControls(provider: WallpaperProviderAdapter, onThemeC
   let saved: WallpaperSettings;
   let busy = false;
   let motionError = false;
+  const testerHint = typeof __CHATALUME_TESTER__ !== 'undefined' && __CHATALUME_TESTER__
+    ? mountTesterHint(root, host, more, () => act('open-settings')) : undefined;
   let pendingComfort: ReadingComfortMode | undefined;
 
   function render(settings: WallpaperSettings) {
@@ -66,11 +70,13 @@ export function createQuickControls(provider: WallpaperProviderAdapter, onThemeC
       : !settings.enabled ? 'Paused everywhere. Resume in wallpaper settings.'
       : `Wallpaper ${enabled ? 'on' : 'off'} for ${name}. Other sites keep their settings.`;
     toggle.title = notice.textContent;
+    testerHint?.update(!!source);
   }
 
   function setOpen(open: boolean, restoreFocus = false) {
     panel.hidden = !open;
     more.setAttribute('aria-expanded', String(open));
+    testerHint?.update();
     if (restoreFocus) more.focus();
   }
 
@@ -78,9 +84,9 @@ export function createQuickControls(provider: WallpaperProviderAdapter, onThemeC
     if (!hasExtensionContext()) {
       setOpen(true);
       status.textContent = 'Extension updated. Refresh this page to reconnect.';
-      return;
+      return false;
     }
-    if (busy) return;
+    if (busy) return false;
     busy = true;
     render(saved);
     status.textContent = 'Saving…';
@@ -88,11 +94,14 @@ export function createQuickControls(provider: WallpaperProviderAdapter, onThemeC
       const response = await chrome.runtime.sendMessage({ type: 'wallpaper-quick-action', action, ...(value === undefined ? {} : action === 'set-reading-comfort' ? { mode: value } : { enabled: value }) });
       if (!response?.ok) throw new Error(response?.error || 'Could not save. Please try again.');
       status.textContent = action === 'open-settings' ? '' : 'Saved';
+      return true;
     } catch (error) {
+      if (testerHint && action !== 'open-settings') void reportTesterFailure('settings-save-failed');
       setOpen(true);
       status.textContent = isInvalidatedContext(error) || !hasExtensionContext()
         ? 'Extension updated. Refresh this page to reconnect.'
         : error instanceof Error ? error.message : 'Could not save. Please try again.';
+      return false;
     } finally {
       busy = false;
       pendingComfort = undefined;
@@ -128,6 +137,6 @@ export function createQuickControls(provider: WallpaperProviderAdapter, onThemeC
     const message = 'Could not make a still frame. Choose another image or allow animation in settings.';
     status.textContent = message; notice.textContent = message; toggle.title = message;
   }
-  function destroy() { stopTheme(); events.abort(); host.remove(); }
+  function destroy() { testerHint?.destroy(); stopTheme(); events.abort(); host.remove(); }
   return { host, render, reportMotionError, destroy };
 }

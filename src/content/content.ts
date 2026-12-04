@@ -10,6 +10,9 @@ import type { WallpaperTone } from '../utils/wallpaperContrast';
 import { createWallpaperViewport } from './wallpaperViewport';
 import { refreshProviderSurfaces } from './providerSurfaces';
 import { clearWallpaperPresentation, motionPreference, needsStillFrame, presentWallpaper } from '../utils/wallpaperPresentation';
+import { createTesterCapture } from '../tester/contentCapture';
+import { reportTesterFailure } from '../tester/diagnostics';
+let testerCapture: ReturnType<typeof createTesterCapture> | undefined;
 let presentationVersion = 0;
 let stopped = false;
 let observer: MutationObserver | undefined;
@@ -45,6 +48,7 @@ function stopContentScript() {
   stopped = true;
   presentationVersion++;
   observer?.disconnect();
+  testerCapture?.destroy();
   candidates?.clear();
   cancelPageRefresh();
   document.removeEventListener('scroll', noteScroll, true);
@@ -125,6 +129,10 @@ function loadProviderStylesheet() {
   stylesheet.href = url;
   stylesheet.dataset.llmWallpaperProvider = provider.id;
   stylesheet.addEventListener('load', () => wallpaperContrast?.refresh(), { once: true });
+  if (testerCapture) {
+    stylesheet.addEventListener('load', () => { testerCapture?.track('provider-style-loaded'); testerCapture?.refresh(); }, { once: true });
+    stylesheet.addEventListener('error', () => { testerCapture?.track('provider-style-failed'); testerCapture?.refresh(); }, { once: true });
+  }
   document.documentElement.appendChild(stylesheet);
 }
 
@@ -140,6 +148,7 @@ function restoreProviderUi() {
   if (!contextIsActive()) return;
   if (currentSettings) quickControls?.render(currentSettings);
   updateReadingComfort();
+  testerCapture?.refresh();
   if (stopped) return;
   const settings = currentSettings && provider ? getEffectiveSettings(currentSettings, provider.id) : undefined;
   if (!settings || !resolveWallpaper(settings)) clearWallpaperPresentation();
@@ -177,6 +186,7 @@ async function applySettings(settings: WallpaperSettings) {
         overlay.style.backgroundImage = 'none';
         wallpaperContrast?.clear();
         quickControls?.reportMotionError();
+        testerCapture?.track('image-presentation-failed');
       }
       return;
     }
@@ -243,6 +253,20 @@ async function init() {
   const settings = await getSettings();
   if (!contextIsActive()) return;
   currentSettings = settings;
+  if (typeof __CHATALUME_TESTER__ !== 'undefined' && __CHATALUME_TESTER__) {
+    testerCapture = createTesterCapture(() => {
+      const effective = getEffectiveSettings(currentSettings!, provider.id);
+      const overlay = document.getElementById('llm-wallpaper-overlay');
+      const box = overlay?.getBoundingClientRect();
+      const stylesheet = document.querySelector<HTMLLinkElement>(`link[data-llm-wallpaper-provider="${provider.id}"]`);
+      return {
+        state: !resolveWallpaper(effective) ? 'missing' : effective.enabled ? 'active' : 'paused',
+        fit: effective.fit, theme: currentTheme, styleLoaded: !!stylesheet?.sheet,
+        viewport: [innerWidth, innerHeight],
+        overlay: box ? [box.left, box.width, box.height].map(Math.round) : [0, 0, 0],
+      };
+    });
+  }
   candidates = createConversationCandidates(provider.readingSelectors, () => {
     readingComfort?.refresh();
     wallpaperContrast?.refresh();
@@ -278,5 +302,6 @@ async function init() {
 void init().catch(error => {
   if (isInvalidatedContext(error) || !hasExtensionContext()) { stopContentScript(); return; }
   // Keep unrelated startup failures visible instead of silently swallowing them.
+  if (typeof __CHATALUME_TESTER__ !== 'undefined' && __CHATALUME_TESTER__) void reportTesterFailure('startup-failed');
   console.error('Chatalume could not initialize.', error);
 });

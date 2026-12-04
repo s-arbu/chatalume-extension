@@ -2,9 +2,10 @@
 import { defineConfig } from 'vite';
 import { resolve } from 'path';
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
+  define: { __CHATALUME_TESTER__: mode === 'tester' },
   build: {
-    outDir: 'dist',
+    outDir: mode === 'tester' ? 'dist-testers' : 'dist',
     sourcemap: true,
     emptyOutDir: false,
     rollupOptions: {
@@ -15,4 +16,4 @@ export default defineConfig({
       }
     }
   }
-});
+}));

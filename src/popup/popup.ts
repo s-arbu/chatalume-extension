@@ -6,6 +6,9 @@ import { motionPreference, needsStillFrame, presentWallpaper } from '../utils/wa
 import { analyzeWallpaper } from '../utils/wallpaperContrast';
 import { getEffectiveSettings, type WallpaperSettings } from '../utils/storage';
 import { PROVIDER_IDS, type ProviderId } from '../providers/types';
+import { mountTesterDiagnostics } from '../tester/editor';
+
+if (__CHATALUME_TESTER__) mountTesterDiagnostics(document.querySelector('.support-section')!);
 
 const imageInput = document.getElementById('imageInput') as HTMLInputElement;
 const fileNameDisplay = document.getElementById('fileNameDisplay') as HTMLDivElement;
