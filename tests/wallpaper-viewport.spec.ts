@@ -39,14 +39,28 @@ for (const site of TARGET_SITES) {
     await settings.getByLabel('Enable wallpaper', { exact: true }).check(); await fits(180);
     // Position-only transitions keep width constant, so ResizeObserver alone is insufficient.
     await page.locator(pane).evaluate(el => { (el as HTMLElement).style.cssText += ';width:700px;right:auto;transition:transform 300ms linear'; }); await fits(180, 880);
-    const drift = await page.locator(pane).evaluate(async el => {
+    const samples = await page.locator(pane).evaluate(async el => {
       const overlay = document.querySelector('#llm-wallpaper-overlay')!;
+      const start = el.getBoundingClientRect().left;
       (el as HTMLElement).style.transform = 'translateX(100px)';
-      const samples: number[] = [];
-      await new Promise<void>(resolve => { function sample() { samples.push(Math.abs(el.getBoundingClientRect().left - overlay.getBoundingClientRect().left)); if (samples.length < 25) requestAnimationFrame(sample); else resolve(); } requestAnimationFrame(sample); });
-      return Math.max(...samples);
+      const transition = el.getAnimations().find(animation =>
+        animation instanceof CSSTransition && animation.transitionProperty === 'transform');
+      if (!transition) throw new Error('Expected the chat pane transform transition to start');
+
+      const drift: number[] = [];
+      while (transition.pending || transition.playState === 'running') {
+        // Sample in a new task after the frame callbacks, including the wallpaper update.
+        await new Promise<void>(resolve => requestAnimationFrame(() => { setTimeout(resolve, 0); }));
+        const box = el.getBoundingClientRect();
+        if (box.left <= start || box.left >= start + 100) continue;
+        const wallpaper = overlay.getBoundingClientRect();
+        drift.push(Math.max(Math.abs(box.left - wallpaper.left), Math.abs(box.right - wallpaper.right)));
+      }
+      return drift;
     });
-    expect(drift).toBeLessThan(25); await fits(280, 980);
+    expect(samples, 'Expected at least one frame while the pane was moving').not.toHaveLength(0);
+    expect(Math.max(...samples), `Wallpaper edge drift per frame: ${samples.join(', ')}`).toBeLessThan(25);
+    await fits(280, 980);
     // Drop stale pane bounds. Claude can still identify the remaining visible aside.
     const fallbackLeft = site.name === 'Claude' ? 288 : 0;
     await page.locator(pane).evaluate(el => { (el as HTMLElement).style.display = 'none'; }); await fits(fallbackLeft);
