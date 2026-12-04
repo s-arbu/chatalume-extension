@@ -20,6 +20,12 @@ main,
   background-color: transparent !important;
 }
 
+/* The desktop shell and its decorative frame paint above the wallpaper. */
+#root .shell-debug-panel-margins:has(main),
+#root .shell-debug-panel-margins [class~="min-[768px]:before:bg-surface"]:has(main)::before {
+  background-color: transparent !important;
+}
+
 #thread,
 #thread-bottom,
 #thread-bottom-container,
